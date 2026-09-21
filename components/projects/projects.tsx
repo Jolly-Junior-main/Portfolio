@@ -1,26 +1,38 @@
+"use client";
+
 import {
+  ArrowLeftRight,
   ArrowRight,
   Bot,
+  Building2,
+  Check,
   Compass,
+  ExternalLink,
+  Factory,
+  Github,
+  Globe,
   Layers,
   LineChart,
+  Ship,
+  Smartphone,
   Sparkles,
   Wand2,
+  X,
 } from "lucide-react";
-import type { ComponentType, ReactNode } from "react";
+import { type ComponentType, type ReactNode, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
+import { ProjectsMagicTransformSection } from "@/components/projects/projects-magic-transform";
 
-/**
- * Project imagery below is mockup-only. All visuals are sourced from
- * Dribbble and credit belongs to the original creators on dribbble.com.
- * Replace these with your own work before shipping.
- */
-
-type Project = {
+export type Project = {
   id: string;
+  folderLabel: string;
+  badge: string;
+  accentColor: string;
+  gradientGlow: string;
   icon: ComponentType<{ className?: string }>;
   iconLabel: string;
   title: string;
@@ -29,89 +41,332 @@ type Project = {
   imageRatio: number;
   image: string;
   imageAlt: string;
+  href: string;
+  liveHref?: string;
+  githubHref?: string;
+  features: string[];
+  techStack: string[];
 };
 
-const PROJECTS: Project[] = [
+export const PROJECTS: Project[] = [
   {
-    id: "loom",
-    icon: Sparkles,
-    iconLabel: "LOOM",
+    id: "tiricard",
+    folderLabel: "TIRICARD . COM",
+    badge: "Featured Web Platform",
+    accentColor: "#D97706",
+    gradientGlow: "from-amber-500/20 via-orange-500/10 to-transparent",
+    icon: Globe,
+    iconLabel: "Tiricard",
     title:
-      "An AI writing companion that thinks alongside you, allowing you to capture ideas, edits, and drafts in one focused space.",
+      "Digital Invitation & Event Platform: Your Special Moments, Digitally Delivered.",
     description:
-      "I designed Loom, a focused writing surface where ideas, edits, and drafts coexist without the chat clutter.",
-    meta: "Design Engineer, 2024",
+      "Production web application for bespoke wedding & celebration invitations with localized Ethiopian typography, guest RSVP telemetry, custom themes, and instant digital delivery.",
+    meta: "Full-Stack Engineer & Creator, 2024 – Present",
+    href: "https://tiricard.com",
+    liveHref: "https://tiricard.com",
+    githubHref: "https://github.com/Jolly-Junior-main/tiricard.com",
+    imageRatio: 1024 / 640,
+    image: "/projects/tiricard.png",
+    imageAlt: "Tiricard Digital Invitation Platform Homepage",
+    features: [
+      "Bespoke event templates with Ge'ez & Amharic localized typography",
+      "Interactive real-time guest RSVP tracking & guestbook messaging",
+      "Dynamic wedding schedule itineraries and venue map navigation",
+      "Instant digital delivery with secure QR check-in codes",
+    ],
+    techStack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Cloudflare Workers"],
+  },
+  {
+    id: "yohannes-abbay",
+    folderLabel: "YACAE . ARCH",
+    badge: "Architecture & RFP",
+    accentColor: "#6366F1",
+    gradientGlow: "from-indigo-500/20 via-purple-500/10 to-transparent",
+    icon: Building2,
+    iconLabel: "YACAE Architecture",
+    title:
+      "Yohannes Abbay Consulting Architects & Engineers: Corporate Platform & Master-Plan RFP Portal.",
+    description:
+      "Modern corporate web platform and project gallery for East Africa's leading architectural consultancy. Features bespoke dark architectural aesthetics, master-plan portfolio showcases, and interactive client RFP submission flows.",
+    meta: "Full-Stack Web Architect, 2024",
+    href: "https://yohannes-abbay-consultant.bahreabfeleke.workers.dev/",
+    liveHref: "https://yohannes-abbay-consultant.bahreabfeleke.workers.dev/",
+    githubHref: "https://github.com/Jolly-Junior-main/Yohannes-Abbay-Consultant",
+    imageRatio: 1024 / 501,
+    image: "/projects/yohannes-abbay.png",
+    imageAlt: "Yohannes Abbay Consulting Architects & Engineers Platform",
+    features: [
+      "Interactive master-plan project galleries and civic architecture portfolios",
+      "Full dark/light architectural aesthetic theme switcher",
+      "Client Request for Proposal (RFP) initiation and project scope intake",
+      "Global low-latency delivery via Cloudflare edge compute network",
+    ],
+    techStack: ["TypeScript", "React", "Tailwind CSS", "Cloudflare Pages"],
+  },
+  {
+    id: "ees-architects",
+    folderLabel: "EES . ARCH",
+    badge: "Megaproject & Architecture",
+    accentColor: "#0EA5E9",
+    gradientGlow: "from-sky-500/20 via-blue-500/10 to-transparent",
+    icon: Compass,
+    iconLabel: "E.E.S Architects",
+    title:
+      "E.E.S Consulting Architects & Engineers: Windows of Africa Megaproject & Portal.",
+    description:
+      "Premier architectural engineering digital presence and master-plan showcase for East Africa. Features the monumental 'Windows of Africa' project visualization, multi-disciplinary engineering portfolios, 3D urban rendering galleries, and client RFP consultation intakes.",
+    meta: "Full-Stack Web Architect, 2024 – Present",
+    href: "https://www.eesarchitects.net/",
+    liveHref: "https://www.eesarchitects.net/",
+    imageRatio: 1024 / 499,
+    image: "/projects/ees-architects.jpg",
+    imageAlt: "E.E.S Consulting Architects Windows of Africa Master Plan",
+    features: [
+      "Showcase for landmark 'Windows of Africa' continental megaproject master plan",
+      "High-definition 3D rendering galleries, civic portfolios & urban blueprints",
+      "Integrated structural, MEP, and project management supervision directories",
+      "Interactive multi-channel client consultation intake & institutional RFP workflows",
+    ],
+    techStack: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Cloudflare"],
+  },
+  {
+    id: "ikhlas",
+    folderLabel: "IKHLAS . PLC",
+    badge: "Industrial Manufacturing",
+    accentColor: "#10B981",
+    gradientGlow: "from-emerald-500/20 via-teal-500/10 to-transparent",
+    icon: Factory,
+    iconLabel: "Ikhlas Industry",
+    title:
+      "Ikhlas Finishing Products & Industry PLC: Manufacturing & Architectural Systems Portal.",
+    description:
+      "Precision manufacturing portal and architectural finishing catalog engineered for Ethiopia. Features industrial product specifications, manufacturing processes, and instant quotation request engine.",
+    meta: "Full-Stack Web Architect, 2024",
+    href: "https://ikhlas-website.bahreabfeleke.workers.dev/",
+    liveHref: "https://ikhlas-website.bahreabfeleke.workers.dev/",
+    githubHref: "https://github.com/Jolly-Junior-main/ikhlas-Website",
+    imageRatio: 1024 / 497,
+    image: "/projects/ikhlas-industry.png",
+    imageAlt: "Ikhlas Finishing Products & Industry PLC Platform",
+    features: [
+      "Extrusion precision EN 12020-2 architectural product catalog",
+      "Interactive commercial quotation request & material spec estimator",
+      "Overview of 3 regional industrial manufacturing hubs",
+      "Qualicoat Class 2 & Anodized surface warranty documentation",
+    ],
+    techStack: ["TypeScript", "React", "Cloudflare Workers", "Tailwind CSS"],
+  },
+  {
+    id: "abdi-import",
+    folderLabel: "ABDI . LOGISTICS",
+    badge: "Global Logistics",
+    accentColor: "#0284C7",
+    gradientGlow: "from-sky-500/20 via-blue-500/10 to-transparent",
+    icon: Ship,
+    iconLabel: "Abdi Import & Export",
+    title:
+      "Abdi Import & Export: Global Container Logistics & Operations Management Dashboard.",
+    description:
+      "Full-stack import/export enterprise operations platform. Features real-time international container route tracking, customs documentation pipelines, multi-warehouse inventory telemetry, and cargo analytics.",
+    meta: "Full-Stack Logistics Architect, 2024",
+    href: "https://github.com/Jolly-Junior-main/Abdiimpory",
+    githubHref: "https://github.com/Jolly-Junior-main/Abdiimpory",
+    imageRatio: 1376 / 768,
+    image: "/projects/abdi-import.jpg",
+    imageAlt: "Abdi Import & Export Logistics Operations Dashboard",
+    features: [
+      "Live international vessel & container route tracking map",
+      "Real-time customs clearance telemetry & documentation pipeline",
+      "Multi-category inventory table with SKU tracking and reorder alerts",
+      "Import volume trend analytics and shipping cost optimization models",
+    ],
+    techStack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Docker"],
+  },
+  {
+    id: "lwach-swap",
+    folderLabel: "LWACH . SWAP",
+    badge: "Mobile Barter App",
+    accentColor: "#14B8A6",
+    gradientGlow: "from-teal-500/20 via-emerald-500/10 to-transparent",
+    icon: ArrowLeftRight,
+    iconLabel: "Lwach Item Swap",
+    title:
+      "Lwach Swap: Peer-to-Peer Item Exchange & Barter Marketplace Platform.",
+    description:
+      "Cross-platform item trading mobile application and web ecosystem. Built with React Native, Expo, and Node.js. Features swipe-to-swap discovery, mutual match celebrations, in-app trade chats, and multi-category exchange filters.",
+    meta: "Mobile & Full-Stack Engineer, 2024 – 2025",
+    href: "https://github.com/Jolly-Junior-main/Lwach_Mobile_App_Website",
+    githubHref: "https://github.com/Jolly-Junior-main/Lwach_Mobile_App_Website",
+    imageRatio: 1376 / 768,
+    image: "/projects/lwach-swap.jpg",
+    imageAlt: "Lwach Item Swap Mobile App UI Mockups",
+    features: [
+      "Swipe-to-swap intuitive peer-to-peer item discovery cards",
+      "Two-way barter trade offer proposal builder with item combos",
+      "Instant 'Match Found!' celebratory animations & direct chat channel",
+      "Category filters for electronics, cameras, footwear, and literature",
+    ],
+    techStack: ["React Native", "Expo", "Node.js", "WebSockets", "MongoDB"],
+  },
+  {
+    id: "kinash",
+    folderLabel: "KINASH . APP",
+    badge: "Mobile App & Marketplace",
+    accentColor: "#3B82F6",
+    gradientGlow: "from-blue-500/20 via-indigo-500/10 to-transparent",
+    icon: Smartphone,
+    iconLabel: "Kinash Marketplace",
+    title:
+      "Next-gen digital marketplace & mobile recharge application with administrative web portal.",
+    description:
+      "Built with React Native, Expo, and Cloudflare Pages. Features digital wallet transactions, merchant operations, and real-time order tracking.",
+    meta: "Full-Stack & Mobile Engineer, 2024",
+    href: "https://github.com/Jolly-Junior-main/Kinash-Mobile-App",
+    githubHref: "https://github.com/Jolly-Junior-main/Kinash-Mobile-App",
+    imageRatio: 819 / 1024,
+    image: "/projects/kinash-marketplace.jpg",
+    imageAlt: "Kinash Marketplace Mobile App UI/UX screens",
+    features: [
+      "Digital wallet payments & automated mobile recharge engine",
+      "Merchant store onboarding and real-time product inventory sync",
+      "Push notification alerts for transaction status and delivery updates",
+      "High-speed serverless deployment on Cloudflare edge network",
+    ],
+    techStack: ["React Native", "Expo", "TypeScript", "Cloudflare Pages"],
+  },
+  {
+    id: "epms",
+    folderLabel: "EPMS . SYS",
+    badge: "Enterprise PMS",
+    accentColor: "#4F46E5",
+    gradientGlow: "from-indigo-500/20 via-blue-500/10 to-transparent",
+    icon: Layers,
+    iconLabel: "EPMS Enterprise",
+    title:
+      "Full-stack Enterprise Property Management System with RBAC and financial telemetry.",
+    description:
+      "Architected with TypeScript, React, and Firebase. Features role-based access control, digital receipt verification, automated SMS engine, and revenue analytics.",
+    meta: "Full-Stack Architect, 2024",
+    href: "https://epms.bahreabfeleke.workers.dev/login",
+    liveHref: "https://epms.bahreabfeleke.workers.dev/login",
+    githubHref: "https://github.com/Jolly-Junior-main/EPMS",
+    imageRatio: 1024 / 507,
+    image: "/projects/epms-enterprise.png",
+    imageAlt: "EPMS Commercial Property Management Portal login",
+    features: [
+      "Role-Based Access Control (RBAC) across owners, managers, and tenants",
+      "Digital receipt verification with automated SMS alert dispatch",
+      "Commercial building lease tracking & automated penalty calculations",
+      "Enterprise financial telemetry with live occupancy and income metrics",
+    ],
+    techStack: ["TypeScript", "React", "Firebase", "Cloudflare Workers"],
+  },
+  {
+    id: "kaldas",
+    folderLabel: "KALDAS . SALON",
+    badge: "Salon Operations",
+    accentColor: "#EC4899",
+    gradientGlow: "from-pink-500/20 via-rose-500/10 to-transparent",
+    icon: Wand2,
+    iconLabel: "Kaldas Salon Pro",
+    title:
+      "Comprehensive beauty salon and spa operations dashboard with scheduling.",
+    description:
+      "Developed with TypeScript, React, and Tailwind CSS. Features dynamic appointment scheduling, stylist assignment, client tracker, and inventory forecasting.",
+    meta: "Frontend & UI/UX Engineer, 2024",
+    href: "https://github.com/Jolly-Junior-main/Kaldas-Salon-Pro-Final",
+    githubHref: "https://github.com/Jolly-Junior-main/Kaldas-Salon-Pro-Final",
+    imageRatio: 1024 / 503,
+    image: "/projects/kaldas-salon.png",
+    imageAlt: "Kaldas Beauty Salon administrative portal",
+    features: [
+      "Dynamic drag-and-drop stylist appointment calendar and booking",
+      "Comprehensive VIP client profiling and service history tracking",
+      "Inventory burn-rate prediction and automated product reorder triggers",
+      "Staff commission calculations and daily revenue reporting",
+    ],
+    techStack: ["TypeScript", "React", "Tailwind CSS", "Vite"],
+  },
+  {
+    id: "video-generator-pro",
+    folderLabel: "VIDEOGEN . AI",
+    badge: "Generative AI Pipeline",
+    accentColor: "#F43F5E",
+    gradientGlow: "from-rose-500/20 via-orange-500/10 to-transparent",
+    icon: Sparkles,
+    iconLabel: "Video Generator Pro",
+    title:
+      "Multi-platform automation system for generative AI video rendering and distribution.",
+    description:
+      "Full-stack pipeline chaining text-to-video models (Wan 2.7, HunyuanVideo, LTX), automated scheduled posting across YouTube, TikTok, and Instagram.",
+    meta: "Lead Systems & AI Engineer, 2025",
+    href: "https://github.com/Jolly-Junior-main",
+    githubHref: "https://github.com/Jolly-Junior-main",
     imageRatio: 752 / 497,
     image:
       "https://cdn.dribbble.com/userupload/46128964/file/b92b9d268dd928642ca94bd49e32923a.jpg?resize=752x497&vertical=center",
-    imageAlt: "Loom AI writing companion mockup",
+    imageAlt: "Video Generator Pro AI Automation Mockup",
+    features: [
+      "Multi-model video generation pipeline (Wan 2.7, Hunyuan, LTX)",
+      "Automated multi-platform social media distribution scheduler",
+      "Voiceover synthesis, auto-caption generation, and dynamic music mixing",
+      "Distributed GPU rendering queue with real-time job telemetry",
+    ],
+    techStack: ["Python", "Node.js", "Express", "FFmpeg", "PyTorch"],
   },
   {
-    id: "atlas",
-    icon: Compass,
-    iconLabel: "Atlas Studio",
-    title: "A two week brand and product sprint for a creative studio.",
-    description:
-      "End to end identity, marketing site, and a small product surface designed to feel quietly confident across every touchpoint.",
-    meta: "Product & Brand Designer, 2025",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/24599416/file/original-1ae5075dcd129aebb16bdbca24b41ac7.png?resize=1024x768&vertical=center",
-    imageAlt: "Atlas Studio brand and product sprint mockup",
-  },
-  {
-    id: "rhythm",
+    id: "hundaf",
+    folderLabel: "HUNDAF . CORE",
+    badge: "Full-Stack Core",
+    accentColor: "#059669",
+    gradientGlow: "from-emerald-500/20 via-slate-500/10 to-transparent",
     icon: LineChart,
-    iconLabel: "Rhythm",
-    title: "Calm analytics for indie founders.",
+    iconLabel: "Hundaf Trading Core",
+    title:
+      "Scalable multi-service web platform and high-performance database layer.",
     description:
-      "A weekly digest that turns raw product data into a simple narrative. Built so you can read it on a Sunday with coffee.",
-    meta: "Founder & Designer, 2024",
+      "Architected multi-file web services in React, Node.js, and Python. Containerized with Docker, optimized SQL queries, and wrote deterministic test suites.",
+    meta: "Full-Stack Developer & IT Specialist, 2024 – Present",
+    href: "https://github.com/Jolly-Junior-main",
+    githubHref: "https://github.com/Jolly-Junior-main",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/47357856/file/75841fa59f32f05ca6c5ddf02d08dfe6.png?resize=1024x768&vertical=center",
-    imageAlt: "Rhythm calm analytics mockup",
+    imageAlt: "Hundaf Trading Core Mockup",
+    features: [
+      "High-throughput microservices architecture with optimized SQL indexing",
+      "Multi-tier container orchestration using Docker and Linux systemd",
+      "Deterministic integration testing suite and regression safety gates",
+      "Automated data replication and disaster recovery failover pipelines",
+    ],
+    techStack: ["Python", "React", "Node.js", "PostgreSQL", "Docker"],
   },
   {
-    id: "groove",
-    icon: Wand2,
-    iconLabel: "Groove",
-    title:
-      "Reimagining the booking flow for a music school, asisting thousands of students in finding the right lessons.",
-    description:
-      "I led a redesign of the lesson booking experience, cutting drop off in half and making the schedule feel like a calendar people actually want to open.",
-    meta: "Lead Designer, 2023",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/43955214/file/original-d4cde1de803e84b97d8892e3444c04b0.png?resize=1024x768&vertical=center",
-    imageAlt: "Groove music school booking flow mockup",
-  },
-  {
-    id: "fieldnote",
-    icon: Layers,
-    iconLabel: "Fieldnote",
-    title:
-      "A pocket sized research tool for design teams that want to get out of their docs and into the world.",
-    description:
-      "Capture quotes, tag patterns, and synthesize themes in one place. The interface stays out of the way so the thinking can happen.",
-    meta: "Design Engineer, 2024",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/30310902/file/original-621e7fe47be9d11ee14544456c693bec.png?resize=1024x768&vertical=center",
-    imageAlt: "Fieldnote pocket sized research tool mockup",
-  },
-  {
-    id: "talkback",
+    id: "ai-evaluation",
+    folderLabel: "AIBENCH . SUITE",
+    badge: "LLM Benchmark Suite",
+    accentColor: "#8B5CF6",
+    gradientGlow: "from-purple-500/20 via-violet-500/10 to-transparent",
     icon: Bot,
-    iconLabel: "Talkback",
-    title: "A friendlier interface for talking to language models.",
+    iconLabel: "AI Benchmark Suite",
+    title:
+      "Deterministic evaluation harness and testing pipeline for generative code models.",
     description:
-      "An exploration of how AI chat could feel less like a terminal and more like a conversation with a curious friend.",
-    meta: "Independent Project, 2025",
+      "High-rigor benchmarking framework for testing LLM code generation across multi-file engineering problems, syntactic validity, and edge-case execution.",
+    meta: "Senior AI Code Evaluator (TELUS / Postwork AI), 2025 – Present",
+    href: "https://github.com/Jolly-Junior-main",
+    githubHref: "https://github.com/Jolly-Junior-main",
     imageRatio: 1024 / 768,
     image:
       "https://cdn.dribbble.com/userupload/16560717/file/original-c6f745d50302d66609bfe080f99f5396.png?resize=1024x768&vertical=center",
-    imageAlt: "Talkback friendlier AI chat interface mockup",
+    imageAlt: "AI Benchmark Suite Mockup",
+    features: [
+      "Deterministic test generation and multi-language evaluation harness",
+      "Static code linting, type conformance, and AST mutation validation",
+      "Benchmark metrics leaderboard across frontier generative models",
+      "Sandboxed containerized code execution with memory & CPU quotas",
+    ],
+    techStack: ["Python", "PyTorch", "Docker", "pytest", "LLM APIs"],
   },
 ];
 
@@ -124,7 +379,8 @@ export function Projects({
   withHeadline = false,
   viewMoreVisible = false,
 }: ProjectsProps): ReactNode {
-  const items = viewMoreVisible ? PROJECTS.slice(0, 4) : PROJECTS;
+  const items = viewMoreVisible ? PROJECTS.slice(0, 6) : PROJECTS;
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   return (
     <section className="relative w-full">
@@ -141,11 +397,22 @@ export function Projects({
           </FadeIn>
         ) : null}
 
-        <div className="columns-1 gap-6 md:columns-2 md:gap-7">
+        {/* Folder Cards Grid */}
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-2 xl:gap-8">
           {items.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <ProjectFolderCard
+              key={project.id}
+              project={project}
+              index={index}
+              onClick={() => setActiveProject(project)}
+            />
           ))}
         </div>
+
+        {/* Magic Transform Section Under Project Folders */}
+        <FadeIn delay={0.1} className="mt-12 sm:mt-16">
+          <ProjectsMagicTransformSection />
+        </FadeIn>
 
         {viewMoreVisible ? (
           <div className="mt-12 flex justify-center sm:mt-16">
@@ -153,7 +420,7 @@ export function Projects({
               href="/projects"
               className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
             >
-              View all projects
+              View all project folders ({PROJECTS.length})
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -162,62 +429,369 @@ export function Projects({
           </div>
         ) : null}
       </div>
+
+      {/* Project Folder Inspector Modal */}
+      <ProjectFolderModal
+        project={activeProject}
+        onClose={() => setActiveProject(null)}
+      />
     </section>
   );
 }
 
-function ProjectCard({
+/**
+ * Modern 3D Glossy Folder Card matching the reference design
+ */
+function ProjectFolderCard({
   project,
   index,
+  onClick,
 }: {
   project: Project;
   index: number;
+  onClick: () => void;
 }): ReactNode {
   const Icon = project.icon;
+
   return (
     <FadeIn
-      delay={Math.min(index * 0.06, 0.3)}
-      className="mb-6 break-inside-avoid md:mb-7"
+      delay={Math.min(index * 0.05, 0.3)}
+      className="group relative cursor-pointer select-none"
     >
-      <article className="project-card flex cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
-        <header className="flex items-center gap-2.5 px-1 pt-2">
-          <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
-            <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
-          </span>
-          <span className="text-sm font-medium tracking-tight text-foreground">
-            {project.iconLabel}
-          </span>
-        </header>
+      <div
+        onClick={onClick}
+        className="relative flex flex-col transition-all duration-300 hover:-translate-y-1.5 focus:outline-hidden"
+      >
+        {/* Top Folder Tab */}
+        <div className="relative z-10 flex items-center">
+          <div
+            className="flex items-center gap-2 rounded-t-2xl border-t border-l border-r border-foreground/15 bg-background/90 px-4 py-2 text-xs font-mono font-semibold tracking-wider text-foreground backdrop-blur-md transition-colors group-hover:border-foreground/30 shadow-xs"
+            style={{
+              boxShadow: `0 -2px 10px -2px ${project.accentColor}20`,
+            }}
+          >
+            <span
+              className="inline-block h-2 w-2 rounded-full"
+              style={{ backgroundColor: project.accentColor }}
+            />
+            <span className="uppercase text-[11px] sm:text-xs">
+              {project.folderLabel}
+            </span>
+          </div>
 
+          {/* Quick status pill on tab right */}
+          <div className="ml-auto flex items-center gap-1.5 pr-2">
+            {project.liveHref && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                <Globe className="h-2.5 w-2.5" />
+                <span>Live</span>
+              </span>
+            )}
+            {project.githubHref && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-foreground/10 bg-foreground/5 px-2 py-0.5 text-[10px] font-medium text-foreground/70">
+                <Github className="h-2.5 w-2.5" />
+                <span>Code</span>
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Folder Main Body Container */}
         <div
-          className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
-          style={{ aspectRatio: project.imageRatio }}
+          className="relative overflow-hidden rounded-b-3xl rounded-tr-3xl border border-foreground/15 bg-background/95 p-3.5 sm:p-4 shadow-md transition-all duration-300 group-hover:border-foreground/35 group-hover:shadow-xl"
+          style={{
+            borderColor: `${project.accentColor}30`,
+          }}
         >
-          <div className="project-card__image-inner">
+          {/* Subtle Ambient Gradient Glow */}
+          <div
+            className={`pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-gradient-to-br ${project.gradientGlow} blur-2xl opacity-40 transition-opacity duration-300 group-hover:opacity-80`}
+          />
+
+          {/* Screenshot / Image Surface */}
+          <div
+            className="relative w-full overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/5 shadow-inner"
+            style={{ aspectRatio: 16 / 9.5 }}
+          >
             <Image
               src={project.image}
               alt={project.imageAlt}
               fill
               sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               priority={index < 2}
             />
+
+            {/* Glossy top-down sheen reflection */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-white/10" />
+
+            {/* Hover overlay hint */}
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-black/40 backdrop-blur-[2px]">
+              <span className="flex items-center gap-2 rounded-full border border-white/25 bg-black/60 px-4 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur-md">
+                <span>View Details & Links</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </div>
+
+          {/* Folder Content & Information */}
+          <div className="flex flex-col gap-2 pt-3.5">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-foreground/10 bg-foreground/5 text-foreground">
+                <Icon className="h-3.5 w-3.5" />
+              </span>
+              <h3 className="font-semibold text-base sm:text-lg tracking-tight text-foreground line-clamp-1">
+                {project.title}
+              </h3>
+            </div>
+
+            <p className="text-xs sm:text-[13px] leading-relaxed text-foreground/70 line-clamp-2">
+              {project.description}
+            </p>
+
+            {/* Folder Footer Meta & Tech Stack Pills */}
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-foreground/8 pt-2.5">
+              <span className="text-[11px] font-medium text-foreground/50">
+                {project.meta.split(",")[0]}
+              </span>
+
+              <div className="flex items-center gap-1.5">
+                {project.techStack.slice(0, 3).map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-foreground/8 bg-foreground/4 px-2 py-0.5 text-[10px] font-mono text-foreground/70"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-
-        <div className="flex flex-col gap-2.5 px-1 pb-1">
-          <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
-            {project.title}
-          </h3>
-          <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
-            {project.description}
-          </p>
-        </div>
-
-        <p className="px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
-          {project.meta}
-        </p>
-      </article>
+      </div>
     </FadeIn>
+  );
+}
+
+/**
+ * Luxury Project Folder Inspector Modal
+ * Features atmospheric lighting, detailed architecture overview, features checklist,
+ * and prominent Live and GitHub sections at the bottom.
+ */
+function ProjectFolderModal({
+  project,
+  onClose,
+}: {
+  project: Project | null;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (project) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [project, onClose]);
+
+  if (!project) return null;
+
+  return (
+    <AnimatePresence>
+      <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 sm:p-6 lg:p-8">
+        {/* Backdrop with Ambient Lighting Glow */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 bg-black/80 backdrop-blur-md"
+        />
+
+        {/* Ambient Glow Spotlight behind card */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 0.6, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.3 }}
+          className="pointer-events-none fixed h-[500px] w-[500px] rounded-full blur-3xl"
+          style={{
+            backgroundColor: `${project.accentColor}35`,
+          }}
+        />
+
+        {/* Modal Window Container */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.94, y: 16 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="relative my-auto w-full max-w-2xl overflow-hidden rounded-[2rem] border border-white/15 bg-[#12141c]/95 p-6 sm:p-8 text-white shadow-2xl z-10 backdrop-blur-2xl max-h-[90vh] overflow-y-auto"
+        >
+          {/* Close Button */}
+          <button
+            onClick={onClose}
+            className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
+            aria-label="Close dialog"
+          >
+            <X className="h-4 w-4" />
+          </button>
+
+          {/* Folder Tab Identifier */}
+          <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-wider text-white/60 mb-4">
+            <span
+              className="inline-block h-2.5 w-2.5 rounded-full shadow-sm"
+              style={{ backgroundColor: project.accentColor }}
+            />
+            <span className="uppercase">{project.folderLabel}</span>
+            <span className="mx-2 text-white/30">•</span>
+            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-white/90">
+              {project.badge}
+            </span>
+          </div>
+
+          {/* Header & Icon */}
+          <div className="flex items-start gap-4 pb-4">
+            <div
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 shadow-md"
+              style={{
+                backgroundColor: `${project.accentColor}25`,
+                color: project.accentColor,
+              }}
+            >
+              <project.icon className="h-6 w-6" />
+            </div>
+
+            <div className="flex flex-col gap-1 pr-6">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight">
+                {project.title}
+              </h2>
+              <p className="text-xs sm:text-sm font-medium text-white/60">
+                {project.meta}
+              </p>
+            </div>
+          </div>
+
+          {/* Project Screenshot Showcase */}
+          <div
+            className="relative my-4 w-full overflow-hidden rounded-2xl border border-white/10 shadow-lg"
+            style={{ aspectRatio: project.imageRatio || 16 / 9 }}
+          >
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          {/* Description Narrative */}
+          <div className="py-2">
+            <p className="text-sm leading-relaxed text-white/80 sm:text-[15px]">
+              {project.description}
+            </p>
+          </div>
+
+          {/* Architecture & Features Checklist */}
+          <div className="my-4 rounded-2xl border border-white/8 bg-white/3 p-4 sm:p-5">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-white/50 mb-3">
+              Key Capabilities & Engineering Architecture
+            </h4>
+            <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {project.features.map((feature, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 text-xs sm:text-[13px] text-white/85 leading-snug"
+                >
+                  <span
+                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full mt-0.5"
+                    style={{
+                      backgroundColor: `${project.accentColor}30`,
+                      color: project.accentColor,
+                    }}
+                  >
+                    <Check className="h-2.5 w-2.5 stroke-[3]" />
+                  </span>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Tech Stack Tags */}
+          <div className="flex flex-wrap items-center gap-1.5 py-2">
+            <span className="text-xs text-white/50 mr-1 font-mono">STACK:</span>
+            {project.techStack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-mono text-white/80"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          {/* BOTTOM OF FOLDER: Dedicated Live and GitHub Sections */}
+          <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-stretch gap-3.5">
+            {project.liveHref && (
+              <a
+                href={project.liveHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex-1 flex items-center justify-between rounded-2xl p-4 font-semibold text-white shadow-lg transition-all duration-200 hover:brightness-110 active:scale-[0.98] cursor-pointer"
+                style={{
+                  background: `linear-gradient(135deg, ${project.accentColor}, #EA580C)`,
+                }}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 backdrop-blur-md">
+                    <Globe className="h-5 w-5 text-white" />
+                  </span>
+                  <div className="text-left">
+                    <div className="text-sm font-bold flex items-center gap-1.5">
+                      <span>Launch Live App</span>
+                      <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                    </div>
+                    <span className="text-[11px] font-normal text-white/80 font-mono">
+                      {project.liveHref.replace(/^https?:\/\/(www\.)?/, "")}
+                    </span>
+                  </div>
+                </div>
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </a>
+            )}
+
+            {project.githubHref && (
+              <a
+                href={project.githubHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex-1 flex items-center justify-between rounded-2xl border border-white/15 bg-white/8 hover:bg-white/12 p-4 font-semibold text-white shadow-md transition-all duration-200 hover:border-white/30 active:scale-[0.98] cursor-pointer"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
+                    <Github className="h-5 w-5 text-white" />
+                  </span>
+                  <div className="text-left">
+                    <div className="text-sm font-bold">
+                      View GitHub Repository
+                    </div>
+                    <span className="text-[11px] font-normal text-white/60 font-mono">
+                      {project.githubHref.replace("https://github.com/", "")}
+                    </span>
+                  </div>
+                </div>
+                <ExternalLink className="h-4 w-4 text-white/70 transition-transform group-hover:translate-x-0.5" />
+              </a>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </AnimatePresence>
   );
 }

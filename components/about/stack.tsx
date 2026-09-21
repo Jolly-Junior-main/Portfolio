@@ -12,6 +12,16 @@ type Chip = {
 };
 
 const CHIPS: Chip[] = [
+  { label: "React", slug: "react", bg: "#1FB6CB", fg: "#ffffff" },
+  { label: "Node.js", slug: "nodedotjs", bg: "#339933", fg: "#ffffff" },
+  { label: "Python", slug: "python", bg: "#3776AB", fg: "#ffffff" },
+  { label: "TypeScript", slug: "typescript", bg: "#2F74C0", fg: "#ffffff" },
+  { label: "Docker", slug: "docker", bg: "#2496ED", fg: "#ffffff" },
+  { label: "PostgreSQL", slug: "postgresql", bg: "#4169E1", fg: "#ffffff" },
+  { label: "Django", slug: "django", bg: "#092E20", fg: "#ffffff" },
+  { label: "Next.js", slug: "nextdotjs", bg: "#1f1f1f", fg: "#ffffff" },
+  { label: "Tailwind CSS", slug: "tailwindcss", bg: "#2BBCF5", fg: "#ffffff" },
+  { label: "Linux", slug: "linux", bg: "#FCC624", fg: "#000000" },
   {
     label: "Figma",
     slug: "figma",
@@ -19,15 +29,7 @@ const CHIPS: Chip[] = [
     fg: "#ffffff",
     iconUrl: "https://svgl.app/library/figma.svg",
   },
-  { label: "React", slug: "react", bg: "#1FB6CB", fg: "#ffffff" },
-  { label: "Next.js", slug: "nextdotjs", bg: "#1f1f1f", fg: "#ffffff" },
-  { label: "TypeScript", slug: "typescript", bg: "#2F74C0", fg: "#ffffff" },
-  { label: "shadcn/ui", slug: "shadcnui", bg: "#5b54ff", fg: "#ffffff" },
-  { label: "Cursor", slug: "cursor", bg: "#111111", fg: "#ffffff" },
-  { label: "GSAP", slug: "gsap", bg: "#0AE448", fg: "#0a0a0a" },
   { label: "GitHub", slug: "github", bg: "#181717", fg: "#ffffff" },
-  { label: "Vercel", slug: "vercel", bg: "#0a0a0a", fg: "#ffffff" },
-  { label: "Tailwind CSS", slug: "tailwindcss", bg: "#2BBCF5", fg: "#ffffff" },
 ];
 
 const CHIP_RADIUS = 14;

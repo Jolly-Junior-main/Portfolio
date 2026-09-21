@@ -4,24 +4,34 @@ type Entry = {
   school: string;
   degree: string;
   period: string;
+  logo?: string;
   slug?: string;
 };
 
 const ENTRIES: Entry[] = [
   {
-    school: "Rhode Island School of Design",
-    degree: "BFA, Graphic Design",
-    period: "2013 – 2017",
+    school: "Microlink Information Technology College",
+    degree: "BSc, Computer Science",
+    period: "Graduated Aug 2023",
+    logo: "/logos/microlink.png",
   },
   {
-    school: "Stanford University",
-    degree: "HCI Certificate, d.school",
-    period: "2018",
+    school: "Microsoft",
+    degree: "Microsoft Certified Specialist & Professional Programs",
+    period: "Certified",
+    logo: "/logos/microsoft.svg",
   },
   {
-    school: "Bruno Simon's Three.js Journey",
-    degree: "WebGL & Shaders",
-    period: "2022",
+    school: "edX",
+    degree: "Data Analysis (Python & Data Viz)",
+    period: "Certified",
+    slug: "edx",
+  },
+  {
+    school: "Coursera",
+    degree: "Graphics Design & Visual Systems",
+    period: "Certified",
+    slug: "coursera",
   },
 ];
 
@@ -64,11 +74,19 @@ function SchoolLogo({ entry }: { entry: Entry }): ReactNode {
   const initials = entry.school.charAt(0);
   return (
     <span
-      className="border-foreground/15 inline-flex h-12 w-12 shrink-0 items-center justify-center border"
+      className="ring-foreground/10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-xs ring-1 dark:bg-[#181a20] dark:ring-white/10"
       aria-hidden="true"
-      style={{ borderRadius: 14 }}
     >
-      {entry.slug ? (
+      {entry.logo ? (
+        <img
+          src={entry.logo}
+          alt=""
+          width={32}
+          height={32}
+          className="h-8 w-8 object-contain"
+          draggable={false}
+        />
+      ) : entry.slug ? (
         <img
           src={`https://cdn.simpleicons.org/${entry.slug}`}
           alt=""

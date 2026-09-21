@@ -3,20 +3,44 @@
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useRef, useSyncExternalStore, type ReactNode } from "react";
 
-import { DottedPattern } from "@/components/ui/dotted-pattern";
-
 type Polaroid = {
   id: string;
   rotate: number;
+  src: string;
+  alt: string;
 };
 
 const PHOTOS: Polaroid[] = [
-  { id: "a", rotate: -8 },
-  { id: "b", rotate: 6 },
-  { id: "c", rotate: -4 },
-  { id: "d", rotate: 7 },
-  { id: "e", rotate: -6 },
-  { id: "f", rotate: 5 },
+  {
+    id: "1",
+    rotate: -8,
+    src: "/profile/bahreab-hero.jpg",
+    alt: "Bahreab Feleke portrait",
+  },
+  {
+    id: "2",
+    rotate: 6,
+    src: "/profile/bahreab-sunglasses-bw.jpg",
+    alt: "Bahreab Feleke with sunglasses",
+  },
+  {
+    id: "3",
+    rotate: -4,
+    src: "/profile/bahreab-white-shirt.jpg",
+    alt: "Bahreab Feleke in white shirt",
+  },
+  {
+    id: "4",
+    rotate: 7,
+    src: "/profile/bahreab-portrait-bw.png",
+    alt: "Bahreab Feleke close-up portrait",
+  },
+  {
+    id: "5",
+    rotate: -6,
+    src: "/profile/bahreab-full-bw.png",
+    alt: "Bahreab Feleke in black shirt",
+  },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -72,9 +96,16 @@ function PolaroidCard({
         y: ty,
         rotate: photo.rotate,
       }}
-      className="relative aspect-[3/4] w-[clamp(6rem,11vw,9rem)] shrink-0 overflow-hidden rounded-2xl border-6 border-neutral-300/40 bg-white p-1.5 dark:border-white/15 dark:bg-neutral-900"
+      className="relative aspect-[3/4] w-[clamp(6rem,11vw,9.5rem)] shrink-0 overflow-hidden rounded-2xl border-6 border-neutral-300/40 bg-white p-1.5 shadow-md dark:border-white/15 dark:bg-neutral-900"
     >
-      <DottedPattern className="relative h-full w-full overflow-hidden rounded-xl" />
+      <div className="relative h-full w-full overflow-hidden rounded-xl bg-neutral-950">
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          draggable={false}
+          className="h-full w-full object-cover select-none"
+        />
+      </div>
     </motion.div>
   );
 }

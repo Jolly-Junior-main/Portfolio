@@ -1,15 +1,20 @@
 import type { ReactNode } from "react";
 
 const SKILLS = [
-  "UI/UX Design",
-  "Design Systems",
-  "Prototyping & Motion",
-  "Frontend Development",
-  "TypeScript & React",
-  "Interaction Design",
-  "Performance Tuning",
-  "Accessibility",
-  "Visual Identity",
+  "Full-Stack Development",
+  "JavaScript (ES6+) & TypeScript",
+  "React.js & Next.js",
+  "Node.js & Express",
+  "Python (Django & Flask)",
+  "SQL (PostgreSQL / MySQL)",
+  "Docker Containerization",
+  "LLM Code Evaluation & RLHF",
+  "Prompt Engineering",
+  "Deterministic Testing & CI/CD",
+  "Linux & Network Admin",
+  "UI/UX Design & Figma",
+  "RESTful API Architecture",
+  "Adobe Creative Suite",
 ];
 
 export function Skills(): ReactNode {

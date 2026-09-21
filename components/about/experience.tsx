@@ -8,62 +8,49 @@ type Entry = {
   company: string;
   role: string;
   period: string;
+  logo?: string;
   slug?: string;
   brand?: string;
 };
 
 const ENTRIES: Entry[] = [
   {
-    company: "Linear",
-    role: "Senior Design Engineer",
-    period: "Mar 2024 – Present",
-    slug: "linear",
-    brand: "#5E6AD2",
+    company: "ViaVela Technologies",
+    role: "Full-Stack Software Engineer & Systems Developer",
+    period: "2026 – Present",
+    logo: "/logos/viavela.png",
+    brand: "#0F172A",
   },
   {
-    company: "Vercel",
-    role: "Product Designer",
-    period: "Aug 2022 – Feb 2024",
-    slug: "vercel",
-    brand: "#0a0a0a",
+    company: "Postwork AI",
+    role: "AI Trainer & Evaluation Engineer",
+    period: "2026 – Present",
+    logo: "/logos/postwork.svg",
+    brand: "#FA9819",
   },
   {
-    company: "Stripe",
-    role: "Design Engineer",
-    period: "Jun 2021 – Jul 2022",
-    slug: "stripe",
-    brand: "#635BFF",
+    company: "RWS Group",
+    role: "Senior AI Code Evaluator & Trainer (Freelance)",
+    period: "2025 – Present",
+    logo: "/logos/rws.png",
+    brand: "#4B286D",
   },
   {
-    company: "Figma",
-    role: "UI Engineer",
-    period: "Sep 2019 – May 2021",
-    slug: "figma",
-    brand: "#A259FF",
+    company: "Hundaf Trading PLC",
+    role: "Full-Stack Developer & IT Specialist",
+    period: "Aug 2024 – Present",
+    brand: "#059669",
   },
   {
-    company: "Notion",
-    role: "Product Designer",
-    period: "Jan 2018 – Aug 2019",
-    slug: "notion",
-    brand: "#111111",
-  },
-  {
-    company: "Airbnb",
-    role: "Design Intern",
-    period: "May 2017 – Dec 2017",
-    slug: "airbnb",
-    brand: "#FF5A5F",
-  },
-  {
-    company: "Freelance",
-    role: "Designer & Developer",
-    period: "2015 – 2017",
-    brand: "#0AE448",
+    company: "E.E.S Consulting Architects & Engineers P.L.C.",
+    role: "Junior IT Network Admin & Web Developer",
+    period: "Aug 2023 – Aug 2024",
+    logo: "/logos/ees.png",
+    brand: "#0EA5E9",
   },
 ];
 
-const COLLAPSED_COUNT = 2.5;
+const COLLAPSED_COUNT = 3.5;
 const ROW_HEIGHT = 64;
 const ROW_GAP = 8;
 
@@ -170,14 +157,19 @@ function CompanyLogo({ entry }: { entry: Entry }): ReactNode {
   const initials = entry.company.charAt(0);
   return (
     <span
-      className="ring-foreground/8 inline-flex h-12 w-12 shrink-0 items-center justify-center bg-white ring-1 dark:ring-white/10"
+      className="ring-foreground/10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-xs ring-1 dark:bg-[#181a20] dark:ring-white/10"
       aria-hidden="true"
-      style={{
-        borderRadius: 14,
-        ...(entry.slug ? {} : { backgroundColor: entry.brand }),
-      }}
     >
-      {entry.slug ? (
+      {entry.logo ? (
+        <img
+          src={entry.logo}
+          alt=""
+          width={32}
+          height={32}
+          className="h-8 w-8 object-contain"
+          draggable={false}
+        />
+      ) : entry.slug ? (
         <img
           src={`https://cdn.simpleicons.org/${entry.slug}`}
           alt=""
@@ -187,7 +179,10 @@ function CompanyLogo({ entry }: { entry: Entry }): ReactNode {
           draggable={false}
         />
       ) : (
-        <span className="text-[18px] font-semibold tracking-tight text-white">
+        <span
+          className="flex h-full w-full items-center justify-center rounded-xl font-bold text-white shadow-xs"
+          style={{ backgroundColor: entry.brand || "#2563EB" }}
+        >
           {initials}
         </span>
       )}

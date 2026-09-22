@@ -13,7 +13,7 @@ const ENTRIES: Entry[] = [
     school: "Microlink Information Technology College",
     degree: "BSc, Computer Science",
     period: "Graduated Aug 2023",
-    logo: "/logos/microlink.png",
+    logo: "/logos/microlink-crest.png",
   },
   {
     school: "Microsoft",

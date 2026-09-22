@@ -11,6 +11,7 @@ type Entry = {
   logo?: string;
   slug?: string;
   brand?: string;
+  darkBg?: boolean;
 };
 
 const ENTRIES: Entry[] = [
@@ -46,6 +47,7 @@ const ENTRIES: Entry[] = [
     role: "Junior IT Network Admin & Web Developer",
     period: "Aug 2023 – Aug 2024",
     logo: "/logos/ees.png",
+    darkBg: true,
     brand: "#0EA5E9",
   },
 ];
@@ -157,7 +159,11 @@ function CompanyLogo({ entry }: { entry: Entry }): ReactNode {
   const initials = entry.company.charAt(0);
   return (
     <span
-      className="ring-foreground/10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white p-2 shadow-xs ring-1 dark:bg-[#181a20] dark:ring-white/10"
+      className={`ring-foreground/10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl p-2 shadow-xs ring-1 ${
+        entry.darkBg
+          ? "bg-black ring-white/20"
+          : "bg-white dark:bg-[#181a20] dark:ring-white/10"
+      }`}
       aria-hidden="true"
     >
       {entry.logo ? (

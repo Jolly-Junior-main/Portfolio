@@ -21,14 +21,14 @@ export function Hero(): ReactNode {
               , I&rsquo;m Bahreab
             </p>
 
-            <h1 className="text-[2.75rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[2.5rem] lg:text-[3.65rem]">
-              <span className="block whitespace-nowrap">
-                Full-Stack Engineer &
+            <h1 className="text-[2.1rem] sm:text-[2.75rem] md:text-[2.5rem] lg:text-[3.65rem] font-medium leading-[1.1] tracking-tight text-foreground">
+              <span className="block">
+                Full-Stack Engineer &amp;
               </span>
-              <span className="block whitespace-nowrap">Systems Specialist</span>
+              <span className="block">Systems Specialist</span>
             </h1>
 
-            <p className="max-w-[34ch] text-[22px] leading-[1.4] tracking-tight text-foreground/65">
+            <p className="max-w-[34ch] text-[17px] sm:text-[20px] md:text-[22px] leading-[1.4] tracking-tight text-foreground/65">
               Building robust web applications, scalable backend services, and evaluating AI model architectures with precision.
             </p>
 

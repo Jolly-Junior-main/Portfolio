@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Mail, Moon, Sun } from "lucide-react";
+import { Github, Linkedin, Mail, Moon, QrCode, Sun } from "lucide-react";
 import { motion } from "motion/react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
@@ -88,8 +88,9 @@ function NavThemeToggle(): ReactNode {
             : "Switch to dark theme"
           : "Toggle theme"
       }
+      title={mounted ? (isDark ? "Light theme" : "Dark theme") : "Toggle theme"}
       aria-pressed={mounted ? isDark : undefined}
-      className="focus-ring relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-foreground/8 transition-colors"
+      className="focus-ring relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-background ring-1 ring-foreground/8 transition-colors hover:bg-foreground/5"
     >
       <span aria-hidden="true" className="relative h-4 w-4">
         <Sun
@@ -150,13 +151,13 @@ export function Nav(): ReactNode {
   }, [pillRect]);
 
   return (
-    <>
-      <nav
-        aria-label="Primary"
-        className="fixed left-1/2 top-6 z-50 -translate-x-1/2"
-      >
-        <div className="flex items-center gap-1 rounded-full bg-background/90 p-1.5 shadow-sm border border-foreground/8 backdrop-blur-md">
-          <ul ref={listRef} className="relative flex items-center gap-1">
+    <header className="fixed inset-x-0 top-3 sm:top-6 z-50 flex justify-center pointer-events-none px-3">
+      {/* Responsive Floating Container */}
+      <div className="pointer-events-auto flex max-w-full items-center justify-between gap-1.5 sm:gap-3 rounded-full border border-foreground/10 bg-background/90 p-1 sm:p-1.5 shadow-md backdrop-blur-md">
+        
+        {/* Navigation Links */}
+        <nav aria-label="Main Navigation">
+          <ul ref={listRef} className="relative flex items-center gap-0.5 sm:gap-1">
             {pillRect && (
               <motion.span
                 aria-hidden="true"
@@ -168,7 +169,7 @@ export function Nav(): ReactNode {
                     : { duration: 0 }
                 }
                 style={{ left: 0, top: 0, bottom: 0 }}
-                className="absolute rounded-full bg-foreground/5 ring-1 ring-foreground/8"
+                className="absolute rounded-full bg-foreground/7 ring-1 ring-foreground/10"
               />
             )}
             {NAV_ITEMS.map((item, index) => {
@@ -184,13 +185,13 @@ export function Nav(): ReactNode {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-300"
+                    className="focus-ring relative inline-flex cursor-pointer items-center justify-center rounded-full px-3 py-1.5 text-xs sm:px-4 sm:text-sm font-medium transition-colors duration-200"
                   >
                     <span
                       className={
                         isActive
-                          ? "relative z-10 text-foreground"
-                          : "relative z-10 text-foreground/60 hover:text-foreground"
+                          ? "relative z-10 font-semibold text-foreground"
+                          : "relative z-10 text-foreground/65 hover:text-foreground"
                       }
                     >
                       {item.label}
@@ -200,26 +201,23 @@ export function Nav(): ReactNode {
               );
             })}
           </ul>
-          <NavThemeToggle />
-        </div>
-      </nav>
+        </nav>
 
-      {/* Top-Right Social Media Links Section */}
-      <aside
-        aria-label="Social Links"
-        className="fixed right-4 top-6 z-50 sm:right-6 md:right-10 flex items-center"
-      >
-        <div className="flex items-center gap-1.5 rounded-full bg-background/90 p-1.5 shadow-sm border border-foreground/8 backdrop-blur-md">
+        {/* Divider */}
+        <div className="h-4 w-px bg-foreground/15 mx-0.5" aria-hidden="true" />
+
+        {/* Social Icons & Utilities Strip */}
+        <div className="flex items-center gap-1 sm:gap-1.5" aria-label="Social and Quick Links">
           {/* LinkedIn Profile */}
           <a
             href="https://www.linkedin.com/in/bahreab-feleke-b6a97529b/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Bahreab's LinkedIn Profile"
-            className="focus-ring group relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#0A66C2]/10 text-[#0A66C2] transition-all duration-300 hover:bg-[#0A66C2] hover:text-white hover:scale-105 hover:shadow-md"
-            title="LinkedIn Profile"
+            aria-label="LinkedIn Profile"
+            title="Bahreab's LinkedIn Profile"
+            className="focus-ring group relative inline-flex h-7 w-7 sm:h-8 sm:w-8 cursor-pointer items-center justify-center rounded-full bg-[#0A66C2]/10 text-[#0A66C2] transition-all duration-200 hover:bg-[#0A66C2] hover:text-white hover:scale-105"
           >
-            <Linkedin className="h-4 w-4 fill-current" />
+            <Linkedin className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current" />
           </a>
 
           {/* GitHub Profile */}
@@ -227,24 +225,38 @@ export function Nav(): ReactNode {
             href="https://github.com/Jolly-Junior-main"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Bahreab's GitHub Profile"
-            className="focus-ring group relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-foreground/8 text-foreground transition-all duration-300 hover:bg-foreground hover:text-background hover:scale-105 hover:shadow-md"
-            title="GitHub Profile"
+            aria-label="GitHub Profile"
+            title="Bahreab's GitHub Profile"
+            className="focus-ring group relative inline-flex h-7 w-7 sm:h-8 sm:w-8 cursor-pointer items-center justify-center rounded-full bg-foreground/8 text-foreground transition-all duration-200 hover:bg-foreground hover:text-background hover:scale-105"
           >
-            <Github className="h-4 w-4" />
+            <Github className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </a>
 
           {/* Direct Email */}
           <a
             href="mailto:Bahreabfeleke@gmail.com"
-            aria-label="Send Email to Bahreab Feleke"
-            className="focus-ring group relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 transition-all duration-300 hover:bg-amber-500 hover:text-white hover:scale-105 hover:shadow-md"
-            title="Email Bahreab"
+            aria-label="Send Email"
+            title="Email Bahreab Feleke"
+            className="focus-ring group relative inline-flex h-7 w-7 sm:h-8 sm:w-8 cursor-pointer items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 transition-all duration-200 hover:bg-amber-500 hover:text-white hover:scale-105"
           >
-            <Mail className="h-4 w-4" />
+            <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </a>
+
+          {/* QR Code Page Link */}
+          <Link
+            href="/qr"
+            aria-label="Portfolio QR Code"
+            title="Scan / Share Portfolio QR Code"
+            className="focus-ring group relative inline-flex h-7 w-7 sm:h-8 sm:w-8 cursor-pointer items-center justify-center rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 transition-all duration-200 hover:bg-sky-500 hover:text-white hover:scale-105"
+          >
+            <QrCode className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          </Link>
+
+          {/* Theme Toggle */}
+          <NavThemeToggle />
         </div>
-      </aside>
-    </>
+      </div>
+    </header>
   );
 }
+

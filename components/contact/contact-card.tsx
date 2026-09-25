@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, QrCode } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -55,6 +55,11 @@ export function ContactCard(): ReactNode {
                     href="https://github.com/Jolly-Junior-main"
                     label="GitHub"
                     lucideIcon={Github}
+                  />
+                  <SocialIcon
+                    href="/qr"
+                    label="Portfolio QR Code"
+                    lucideIcon={QrCode}
                   />
                 </div>
                 <div className="flex flex-col items-center gap-1 text-center">

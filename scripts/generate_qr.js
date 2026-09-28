@@ -227,9 +227,9 @@ ${qrPaths}
       </text>
     </g>
 
-    <!-- Bottom Socials / Location Notice -->
-    <text x="400" y="995" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="middle" letter-spacing="0.3">
-      Addis Ababa, Ethiopia • linkedin.com/in/bahreab-feleke
+    <!-- Bottom Socials / Location / Phone Notice -->
+    <text x="400" y="995" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#94A3B8" text-anchor="middle" letter-spacing="0.3">
+      +251 919 477 040 • Addis Ababa, Ethiopia • linkedin.com/in/bahreab-feleke
     </text>
   </g>
 </svg>`;

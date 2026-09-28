@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, QrCode } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, QrCode } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -40,11 +40,16 @@ export function ContactCard(): ReactNode {
               </div>
 
               <div className="border-foreground/8 flex flex-col items-center justify-center gap-6 rounded-[1.1rem] border bg-background p-6 sm:p-8">
-                <div className="flex items-center gap-3 opacity-90">
+                <div className="flex flex-wrap items-center justify-center gap-3 opacity-90">
                   <SocialIcon
                     href="mailto:Bahreabfeleke@gmail.com"
                     label="Email"
                     lucideIcon={Mail}
+                  />
+                  <SocialIcon
+                    href="tel:+251919477040"
+                    label="Phone"
+                    lucideIcon={Phone}
                   />
                   <SocialIcon
                     href="https://www.linkedin.com/in/bahreab-feleke-b6a97529b/"
@@ -62,7 +67,13 @@ export function ContactCard(): ReactNode {
                     lucideIcon={QrCode}
                   />
                 </div>
-                <div className="flex flex-col items-center gap-1 text-center">
+                <div className="flex flex-col items-center gap-1.5 text-center">
+                  <a
+                    href="tel:+251919477040"
+                    className="text-[14px] font-semibold tracking-tight text-foreground hover:underline"
+                  >
+                    +251 919 477 040
+                  </a>
                   <p className="text-[13px] tracking-tight text-foreground/70">
                     2026 &copy; Bahreab Feleke
                   </p>

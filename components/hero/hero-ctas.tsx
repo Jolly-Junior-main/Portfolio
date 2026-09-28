@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Github, Linkedin, Mail, QrCode } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, Phone, QrCode } from "lucide-react";
 import { LayoutGroup, motion } from "motion/react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -68,6 +68,14 @@ export function HeroCtas(): ReactNode {
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 transition-colors hover:bg-amber-500 hover:text-white"
           >
             <Mail className="h-4 w-4" />
+          </a>
+          <a
+            href="tel:+251919477040"
+            aria-label="Call +251 919 477 040"
+            title="Call / WhatsApp: +251 919 477 040"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-colors hover:bg-emerald-500 hover:text-white"
+          >
+            <Phone className="h-4 w-4" />
           </a>
           <Link
             href="/qr"

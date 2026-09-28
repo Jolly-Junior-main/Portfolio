@@ -39,8 +39,24 @@ export default function QrPage(): ReactNode {
           />
         </div>
 
+        {/* Direct Contact Links on QR Page */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-sm text-foreground/75">
+          <a
+            href="tel:+251919477040"
+            className="rounded-full border border-foreground/10 bg-foreground/5 px-3.5 py-1 font-semibold text-foreground transition hover:bg-foreground/10"
+          >
+            📞 +251 919 477 040
+          </a>
+          <a
+            href="mailto:Bahreabfeleke@gmail.com"
+            className="rounded-full border border-foreground/10 bg-foreground/5 px-3.5 py-1 text-foreground/80 transition hover:bg-foreground/10"
+          >
+            ✉️ Bahreabfeleke@gmail.com
+          </a>
+        </div>
+
         {/* Download & Action Buttons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
             href="/portfolio-qr.png"
             download="Bahreab-Feleke-QR.png"

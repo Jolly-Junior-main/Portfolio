@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Mail, Moon, QrCode, Sun } from "lucide-react";
+import { Github, Linkedin, Mail, Moon, Phone, QrCode, Sun } from "lucide-react";
 import { motion } from "motion/react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
@@ -249,6 +249,16 @@ export function Nav(): ReactNode {
             className="focus-ring group relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 transition-all duration-200 hover:bg-amber-500 hover:text-white hover:scale-105"
           >
             <Mail className="h-4 w-4" />
+          </a>
+
+          {/* Direct Phone */}
+          <a
+            href="tel:+251919477040"
+            aria-label="Call +251 919 477 040"
+            title="Call / WhatsApp: +251 919 477 040"
+            className="focus-ring group relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 transition-all duration-200 hover:bg-emerald-500 hover:text-white hover:scale-105"
+          >
+            <Phone className="h-4 w-4" />
           </a>
 
           {/* QR Code Link */}

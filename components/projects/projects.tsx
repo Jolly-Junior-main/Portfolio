@@ -86,6 +86,33 @@ export const PROJECTS: Project[] = [
     techStack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Cloudflare Workers"],
   },
   {
+    id: "semayi-building",
+    folderLabel: "SEMAYI . ARCH",
+    badge: "Architecture & Engineering Consultancy",
+    accentColor: "#2E5C7D",
+    gradientGlow: "from-sky-600/20 via-blue-700/10 to-transparent",
+    icon: Building2,
+    iconLabel: "SEMAYI Building Consulting",
+    title:
+      "SEMAYI Building Consulting PLC: Architectural, Structural & Engineering Advisory Platform.",
+    description:
+      "Comprehensive corporate web platform and digital practice hub for SEMAYI Building Consulting PLC. Features 8 multidisciplinary engineering disciplines, an interactive parametric construction cost estimator (ETB/USD), formal client consultation intakes, and zero-JS edge rendering across 28 compiled routes.",
+    meta: "Lead Web Architect & UI/UX Designer, 2025",
+    href: "https://semayi-building-consulting.pages.dev/",
+    liveHref: "https://semayi-building-consulting.pages.dev/",
+    githubHref: "https://github.com/Jolly-Junior-main/semayi-building-consulting",
+    imageRatio: 1440 / 900,
+    image: "/projects/semayi.png",
+    imageAlt: "SEMAYI Building Consulting PLC Official Architectural Web Platform",
+    features: [
+      "Interactive parametric construction cost estimator calculating preliminary budgets in ETB and USD",
+      "Comprehensive directory of 8 multidisciplinary practice divisions and project case studies",
+      "Multi-step digital scope intake & consultation booking with unique tracking reference codes",
+      "Zero-JS static edge performance across 28 compiled routes on Cloudflare Pages",
+    ],
+    techStack: ["Astro v5", "React 19", "TypeScript", "Tailwind CSS", "Cloudflare Pages"],
+  },
+  {
     id: "yohannes-abbay",
     folderLabel: "YACAE . ARCH",
     badge: "Architecture & RFP",

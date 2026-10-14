@@ -43,7 +43,7 @@ Engineered with **Next.js 16 (Turbopack)**, **TypeScript**, **Tailwind CSS**, an
 - Includes custom download controls (PNG export), clipboard URL copy triggers, and high-DPI canvas rendering for print and business card integration.
 
 ### 4. 🤖 Automated Screenshot Pipeline (`scripts/`)
-- Headless Chromium (Puppeteer) scripts configured to take automated high-DPI snapshots of newly deployed client projects (e.g. `scripts/snap_dfih.js`, `scripts/snap_nablis.js`) for crisp, real-world portfolio media.
+- Headless Chromium (Puppeteer) scripts configured to take automated high-DPI snapshots of newly deployed client projects (e.g. `scripts/snap_dfih.js`, `scripts/snap_nablis.js`, `scripts/snap_semayi.js`) for crisp, real-world portfolio media.
 
 ---
 
@@ -51,6 +51,7 @@ Engineered with **Next.js 16 (Turbopack)**, **TypeScript**, **Tailwind CSS**, an
 
 | Project Name | Category / Badge | Tech Stack | Live / Repo Link |
 |---|---|---|---|
+| **SEMAYI Building Consulting PLC** | Architecture & Engineering Consultancy | Astro v5, React 19, TypeScript, Tailwind CSS | [Live Preview](https://semayi-building-consulting.pages.dev/) / [GitHub](https://github.com/Jolly-Junior-main/semayi-building-consulting) |
 | **Digital Forestry Information Hub (DFIH)** | Environmental Intelligence | Next.js 16, TypeScript, Tailwind CSS, Motion | [Live Preview](https://dfih-frontend.pages.dev/) / [GitHub](https://github.com/Jolly-Junior-main/dfih-Fullstack-UI-UX) |
 | **YACAE Architects** | Architecture & Master Plan RFP | React, TypeScript, Tailwind CSS, Cloudflare | [Live Preview](https://yohannes-abbay-consultant.bahreabfeleke.workers.dev/) / [GitHub](https://github.com/Jolly-Junior-main/Yohannes-Abbay-Consultant) |
 | **E.E.S Consulting Architects** | Windows of Africa Megaproject | Next.js, React, TypeScript, Cloudflare | [Live Preview](https://www.eesarchitects.net/) |

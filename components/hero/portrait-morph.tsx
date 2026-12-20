@@ -132,12 +132,25 @@ export function PortraitMorph({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({
-      alpha: true,
-      premultipliedAlpha: false,
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
-    });
+    // Guard against browsers/GPUs where WebGL is disabled so the static <img> fallback renders cleanly
+    const probe = document.createElement("canvas");
+    const hasWebGL = Boolean(
+      probe.getContext("webgl2") || probe.getContext("webgl") || probe.getContext("experimental-webgl")
+    );
+    if (!hasWebGL) return;
+
+    let renderer: Renderer;
+    try {
+      renderer = new Renderer({
+        alpha: true,
+        premultipliedAlpha: false,
+        dpr: Math.min(window.devicePixelRatio || 1, 2),
+      });
+    } catch {
+      return;
+    }
     const gl = renderer.gl;
+    if (!gl) return;
     const canvas = gl.canvas as HTMLCanvasElement;
     canvas.style.width = "100%";
     canvas.style.height = "100%";

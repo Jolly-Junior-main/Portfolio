@@ -138,13 +138,26 @@ export function ShaderFlow(props: ShaderFlowProps): ReactNode {
     const el = ref.current;
     if (!el) return;
 
-    const r = new Renderer({
-      dpr: Math.min(window.devicePixelRatio || 1, 1),
-      alpha: false,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
+    // Guard against browsers/GPUs where WebGL is disabled
+    const probe = document.createElement("canvas");
+    const hasWebGL = Boolean(
+      probe.getContext("webgl2") || probe.getContext("webgl") || probe.getContext("experimental-webgl")
+    );
+    if (!hasWebGL) return;
+
+    let r: Renderer;
+    try {
+      r = new Renderer({
+        dpr: Math.min(window.devicePixelRatio || 1, 1),
+        alpha: false,
+        antialias: false,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      return;
+    }
     const gl = r.gl;
+    if (!gl) return;
     gl.canvas.style.width = "100%";
     gl.canvas.style.height = "100%";
     gl.canvas.style.display = "block";

@@ -31,6 +31,7 @@ import {
   UtensilsCrossed,
   Wand2,
   X,
+  Zap,
 } from "lucide-react";
 import { type ComponentType, type ReactNode, useEffect, useState } from "react";
 import Image from "next/image";
@@ -62,6 +63,33 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
+  {
+    id: "yoyo-juice",
+    folderLabel: "YOYO . JUICE",
+    badge: "Ethiopian Beverage & 3D Interactive",
+    accentColor: "#FF9500",
+    gradientGlow: "from-amber-600/25 via-orange-600/15 to-transparent",
+    icon: Zap,
+    iconLabel: "Yoyo Juice (ዮዮ ጁስ)",
+    title:
+      "Yoyo Juice: High-Energy Ethiopian Tropical Beverage Brand & 3D Interactive Experience.",
+    description:
+      "Interactive brand experience and 3D product showcase for Yoyo Juice (ዮዮ ጁስ), Ethiopia's certified tropical fruit drink brand manufactured in Sebeta. Features real-time 3D bottle gyroscopic tilt, 4 tropical flavors (Mango, Guava, Orange, Cocktail), crate case configurator, official production media, and localized Ethiopian nutritional bento.",
+    meta: "Creative Technologist & UI/UX Architect, 2026",
+    href: "/projects/yoyo-juice",
+    liveHref: "/projects/yoyo-juice",
+    githubHref: "https://www.youtube.com/watch?v=miFzMwDIXMM",
+    imageRatio: 1440 / 900,
+    image: "/projects/yoyo-juice.jpg",
+    imageAlt: "Yoyo Juice Ethiopian Tropical Fruit Drink and 3D Interactive Brand Experience",
+    features: [
+      "Interactive 3D bottle render with spring physics gyroscopic cursor tilt & liquid reflections",
+      "Dynamic 4-flavor engine morphing ambient radial gradients, palette accents, and Amharic labels",
+      "Nutritional breakdown & direct comparison matrix vs. synthetic imported powder mixes",
+      "Responsive tactile crate package builder with localized ETB currency pricing and cart state choreography",
+    ],
+    techStack: ["Next.js 16", "React 19", "Tailwind CSS v4", "Motion", "Ethiopian Product Media"],
+  },
   {
     id: "belmo-living",
     folderLabel: "BELMO . LIVING",
